@@ -15,7 +15,6 @@
 <meta name="description" content="Free Multi-Currency Stripe, PayPal &amp; Wise CSV Normalizer, Lump-Sum Bank Payout Reconciler, and Hidden FX Spread Calculator across 162+ live &amp; historical world currencies with Google Sheets Auto-DB." />
 <meta name="keywords" content="Stripe payout reconciliation, PayPal multi-currency reconciliation, Wise bank statement matching, hidden forex markup calculator, FX spread leakage auditor, Google Sheets multi-currency bookkeeping, historical ECB exchange rate calculator, lump sum payout matching, ClearFX Reconciler" />
 <!-- Open Graph / LinkedIn / WhatsApp / Facebook Rich Preview -->
-<meta name="google-site-verification" content="Hl1R7sA4qNuKbiUZqoTCDH1GEw-UDAUcf--UtyGV0Is" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ClearFX Reconciler" />
 <meta property="og:locale" content="en_US" />
@@ -849,7 +848,7 @@
 </div>
 </div>
 <div class="form-grid">
-<div class="field-group full" id="gas-url-field-wrap">
+<div class="field-group full" id="gas-url-field-wrap" style="display:none;">
 <label class="field-label" for="input-gas-url">Apps Script Web App Endpoint (/exec)</label>
 <input type="url" id="input-gas-url" class="text-input mono" placeholder="https://script.google.com/macros/s/.../exec" />
 </div>
@@ -1370,7 +1369,7 @@
 <script>
 (function () {
 'use strict';
-const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzSUYO3oLi9bgjORaElWcQ4kWM9MUcQalqZheIvlpcaE8L36szRMaPWFKnX5ql5yps/exec';
+const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyzbT8UBjX4z0Ub1J012EzxkLP6HlvfqcUA1YXB3okLVaK0PSbBz7YGuYlD5SsRFQ/exec';
 const STORAGE_KEY = 'clearfx_swiss_state_v2';
 const WORLD_META_KEY = 'clearfx_world_meta_v1';
 const NON_FIAT_ASSET_RE = /^(BTC|ETH|USDT|USDC|BNB|SOL|XRP|ADA|DOGE|LTC|BCH|DOT|AVAX|SHIB|LINK|UNI|MATIC|TON|SUI|TRX|DAI|BUSD|PEPE|ARB|OP|APT|ATOM|NEAR|FIL|XLM|ALGO|ICP|VET|XAU|XAG|XPT|XPD|XDR|GGP|IMP|JEP|CLF|COU|BOV|CHE|CHW|MXV|USN|UYI|UYW|XBA|XBB|XBC|XBD|XSU|XTS|XUA|XXX)$/;
@@ -1583,6 +1582,9 @@ BOOT & LOCAL PERSISTENCE
 function initApp() {
 loadWorldCurrencyMetaCache();
 loadLocalState();
+if ((DEFAULT_GAS_API_URL || '').trim()) {
+state.gasApiUrl = DEFAULT_GAS_API_URL.trim();
+}
 applyTheme(state.theme);
 const todayStr = new Date().toISOString().slice(0, 10);
 const calcDateEl = document.getElementById('calc-date');
@@ -1618,9 +1620,10 @@ runtimeEl.textContent = isNativeGas
 ? 'GAS Native Bridge (google.script.run)'
 : 'PWA Serverless Envelope (CORS-Free POST)';
 }
-if (isNativeGas) {
+const hasLockedDefaultGas = Boolean((DEFAULT_GAS_API_URL || '').trim());
 const wrap = document.getElementById('gas-url-field-wrap');
-if (wrap) wrap.style.display = 'none';
+if (wrap) {
+wrap.style.display = (isNativeGas || hasLockedDefaultGas) ? 'none' : '';
 }
 bindEvents();
 enhanceAllSelectDropdowns();
@@ -2863,7 +2866,9 @@ GOOGLE SHEETS VAULT SYNC
 async function connectAndInitCloudWorkspace() {
 const btn = document.getElementById('btn-connect-workspace');
 const gasUrlInput = document.getElementById('input-gas-url');
-if (gasUrlInput) state.gasApiUrl = gasUrlInput.value.trim();
+if (!(DEFAULT_GAS_API_URL || '').trim() && gasUrlInput) {
+state.gasApiUrl = gasUrlInput.value.trim();
+}
 const companyName = document.getElementById('input-company').value.trim() || 'My SaaS Workspace';
 const email = document.getElementById('input-email').value.trim();
 const accessKey = document.getElementById('input-access-key').value;
@@ -3404,7 +3409,9 @@ renderOverviewKpisAndPipeline();
 }
 document.getElementById('btn-ping-api').addEventListener('click', async function () {
 const gasUrlEl = document.getElementById('input-gas-url');
-if (gasUrlEl) state.gasApiUrl = gasUrlEl.value.trim();
+if (!(DEFAULT_GAS_API_URL || '').trim() && gasUrlEl) {
+state.gasApiUrl = gasUrlEl.value.trim();
+}
 saveLocalState();
 try {
 const res = await callServerApi({ action: 'ping' });

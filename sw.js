@@ -1,7 +1,7 @@
 // Copyright Reserved A Sairam Kumar Patro
 // ClearFX Reconciler - PWA Offline App-Shell Service Worker (sw.js)
 
-const CACHE_NAME = 'clearfx-pwa-spatial-v30';
+const CACHE_NAME = 'clearfx-pwa-spatial-v31';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
