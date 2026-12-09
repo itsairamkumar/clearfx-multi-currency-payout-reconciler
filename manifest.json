@@ -1,0 +1,25 @@
+{
+  "name": "ClearFX — Multi-Currency Payout & FX Leakage Reconciler",
+  "short_name": "ClearFX",
+  "description": "Stripe, PayPal & Wise Multi-Currency CSV Normalizer & Lump-Sum FX Leakage Reconciler. Copyright Reserved A Sairam Kumar Patro.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

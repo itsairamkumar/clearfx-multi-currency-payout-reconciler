@@ -1,0 +1,13 @@
+<!-- Copyright Reserved A Sairam Kumar Patro -->
+<!-- ClearFX Reconciler PWA Icon 192x192 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="#080c14" />
+  <rect x="14" y="14" width="164" height="164" rx="34" fill="url(#g)" />
+  <text x="96" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="64" fill="#ffffff">FX</text>
+</svg>

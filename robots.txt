@@ -1,0 +1,8 @@
+# Copyright Reserved A Sairam Kumar Patro
+# ClearFX Reconciler - Google Search & AI Crawler Indexing Rules
+
+User-agent: *
+Allow: /
+
+# Update YOUR-USERNAME below with your GitHub username:
+Sitemap: https://YOUR-USERNAME.github.io/clearfx-multi-currency-payout-reconciler/sitemap.xml

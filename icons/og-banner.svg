@@ -1,0 +1,27 @@
+<!-- Copyright Reserved A Sairam Kumar Patro -->
+<!-- ClearFX Reconciler - 1200x630 OpenGraph & Social Share Preview Banner -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080f" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#635bff" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="180" cy="110" r="240" fill="#635bff" fill-opacity="0.14" />
+  <circle cx="1040" cy="510" r="260" fill="#10b981" fill-opacity="0.12" />
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#111623" fill-opacity="0.88" stroke="#334155" stroke-width="2" />
+  <rect x="116" y="122" width="76" height="76" rx="20" fill="url(#accent)" />
+  <text x="154" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#ffffff">FX</text>
+  <text x="214" y="162" font-family="Arial, sans-serif" font-weight="800" font-size="36" fill="#f8fafc">ClearFX Reconciler</text>
+  <text x="214" y="192" font-family="Consolas, monospace" font-weight="700" font-size="16" fill="#38bdf8" letter-spacing="2">SPATIAL MULTI-CURRENCY &amp; FX LEAKAGE OS</text>
+  <text x="116" y="294" font-family="Arial, sans-serif" font-weight="800" font-size="52" fill="#ffffff">Audit Every Basis Point Between</text>
+  <text x="116" y="358" font-family="Arial, sans-serif" font-weight="800" font-size="52" fill="#a5b4fc">Stripe, PayPal, Wise &amp; Your Bank.</text>
+  <text x="116" y="424" font-family="Arial, sans-serif" font-size="24" fill="#94a3b8">162+ Live &amp; Historical Currencies  •  3-Pass Lump-Sum Engine  •  Auto-DB</text>
+  <rect x="116" y="472" width="470" height="44" rx="22" fill="#1e293b" stroke="#635bff" stroke-width="1.5" />
+  <text x="351" y="500" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="16" fill="#e2e8f0">© COPYRIGHT RESERVED A SAIRAM KUMAR PATRO</text>
+</svg>
